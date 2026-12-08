@@ -1,0 +1,6 @@
+# Java build output
+out/
+*.class
+
+# Local game data
+highscore.txt
