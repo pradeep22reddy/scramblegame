@@ -9,6 +9,7 @@ A beginner-friendly Java console game where players rearrange scrambled letters 
 - Two hints per round: reveals the word length, then its first letter
 - Score, streak bonus, and locally saved high score
 - Randomized word order and letter shuffling using `Collections.shuffle`
+- A desktop Swing version with buttons, live timer, and colored feedback
 
 ## Run it
 
@@ -18,6 +19,15 @@ You need a Java Development Kit (JDK) installed. From this project folder, run:
 javac -d out src\WordScrambleGame.java
 java -cp out WordScrambleGame
 ```
+
+### Run the desktop game
+
+```powershell
+javac -d out src\WordScrambleGUI.java
+java -cp out WordScrambleGUI
+```
+
+`WordScrambleGUI.java` uses Swing: `JLabel` shows game information, `JTextField` collects an answer, `JButton` triggers actions, and a Swing `Timer` decrements the round clock every second.
 
 ## How it works
 

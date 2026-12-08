@@ -1,6 +1,8 @@
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -12,7 +14,7 @@ import java.util.Scanner;
 public class WordScrambleGame {
     private static final int ROUNDS_PER_GAME = 6;
     private static final int ROUND_SECONDS = 45;
-    private static final Path HIGH_SCORE_FILE = Path.of("highscore.txt");
+    private static final Path HIGH_SCORE_FILE = Paths.get("highscore.txt");
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -124,7 +126,7 @@ public class WordScrambleGame {
     }
 
     private static List<Word> createWords() {
-        return new ArrayList<>(List.of(
+        return new ArrayList<>(Arrays.asList(
             new Word("language", "Learning"),
             new Word("puzzle", "Games"),
             new Word("keyboard", "Technology"),
@@ -141,7 +143,7 @@ public class WordScrambleGame {
     private static int loadHighScore() {
         try {
             if (Files.exists(HIGH_SCORE_FILE)) {
-                return Integer.parseInt(Files.readString(HIGH_SCORE_FILE).trim());
+                return Integer.parseInt(new String(Files.readAllBytes(HIGH_SCORE_FILE), StandardCharsets.UTF_8).trim());
             }
         } catch (IOException | NumberFormatException exception) {
             System.out.println("Could not read saved high score; starting at 0.");
@@ -151,7 +153,7 @@ public class WordScrambleGame {
 
     private static void saveHighScore(int score) {
         try {
-            Files.writeString(HIGH_SCORE_FILE, Integer.toString(score));
+            Files.write(HIGH_SCORE_FILE, Integer.toString(score).getBytes(StandardCharsets.UTF_8));
         } catch (IOException exception) {
             System.out.println("Could not save the high score.");
         }
